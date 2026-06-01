@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inside the Algorithm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Interactive Public Display</p>
+        <h1>Inside the Algorithm</h1>
+        <p class="lede">
+          Explore how political content can feel more visible, more urgent, and
+          more dominant online. Review social posts, guess whether each one was
+          politically amplified by the platform, and see how your instincts
+          compare to the known answer.
+        </p>
+        <div class="hero-actions">
+          <button id="start-tour" class="primary-button">Start Classifying</button>
+          <label class="upload-pill" for="dataset-upload">
+            Import X / Instagram JSON
+          </label>
+          <input id="dataset-upload" type="file" accept=".json" hidden />
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="panel spotlight">
+          <div class="panel-heading">
+            <p class="panel-kicker">Current Post</p>
+            <p class="post-position" id="post-position">Post 1 of 6</p>
+          </div>
+
+          <article class="post-card" id="post-card">
+            <div class="post-topline">
+              <div>
+                <p class="platform-tag" id="platform-tag">X</p>
+                <h2 id="post-author">@PolicyPulse</h2>
+              </div>
+              <div class="engagement-chip" id="engagement-chip">0 engagements</div>
+            </div>
+
+            <p class="post-body" id="post-body"></p>
+
+            <div class="meta-row">
+              <span id="post-topic" class="meta-pill">Topic</span>
+              <span id="post-signal" class="meta-pill neutral">Signal</span>
+            </div>
+
+            <div class="classification-buttons">
+              <button id="amplified-button" class="decision-button amplified">
+                Guess Amplified
+              </button>
+              <button id="organic-button" class="decision-button organic">
+                Guess Not Amplified
+              </button>
+            </div>
+
+            <div id="answer-panel" class="answer-panel" aria-live="polite">
+              <p class="answer-kicker">After Your Choice</p>
+              <h3 id="answer-title">Make a guess to reveal the result.</h3>
+              <p id="answer-copy" class="answer-copy">
+                The exhibit will show whether the post was actually boosted and why.
+              </p>
+              <button id="next-button" class="next-button" hidden>Next Post</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel dashboard">
+          <div class="panel-heading">
+            <p class="panel-kicker">Scoring Dashboard</p>
+            <p class="panel-caption">
+              Tracks how closely the visitor matches the exhibit answer key
+            </p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Questions Answered</span>
+              <strong class="stat-value" id="reviewed-count">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Correct Guesses</span>
+              <strong class="stat-value" id="correct-count">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Actually Amplified</span>
+              <strong class="stat-value" id="actual-amplified-count">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Accuracy</span>
+              <strong class="stat-value" id="accuracy-rate">0%</strong>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <div class="chart-header">
+              <h3>Visitor Accuracy</h3>
+              <p>How often the visitor reads the platform behavior correctly</p>
+            </div>
+            <div class="bar-track">
+              <div id="correct-bar" class="bar amplified-bar"></div>
+              <div id="missed-bar" class="bar organic-bar"></div>
+            </div>
+            <div class="bar-legend">
+              <span id="correct-label">Correct 0%</span>
+              <span id="missed-label">Missed 0%</span>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <div class="chart-header">
+              <h3>Topics Most Often Amplified</h3>
+              <p>Where the answer key shows the strongest political boosting pattern</p>
+            </div>
+            <div id="topic-chart" class="topic-chart"></div>
+          </div>
+        </section>
+
+        <section class="panel explainers">
+          <div class="panel-heading">
+            <p class="panel-kicker">How to Read This</p>
+          </div>
+          <div class="explanation-list">
+            <div>
+              <h3>What “amplified” means here</h3>
+              <p>
+                A post counts as amplified here when the exhibit dataset marks it
+                as having received unusual political distribution through ranking,
+                recommendation, or repetition beyond a normal follower network.
+              </p>
+            </div>
+            <div>
+              <h3>Why the guessing matters</h3>
+              <p>
+                Platforms rarely reveal the full ranking logic behind feeds.
+                This display asks visitors to test their instincts against that
+                hidden logic and notice which amplification patterns are easy to
+                miss in everyday scrolling.
+              </p>
+            </div>
+            <div>
+              <h3>Importing real data</h3>
+              <p>
+                Upload a JSON array with fields like <code>platform</code>,
+                <code>author</code>, <code>content</code>, <code>topic</code>,
+                <code>engagement</code>, and <code>actuallyAmplified</code>. You
+                can also add <code>explanation</code> for the reveal text.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
